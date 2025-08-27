@@ -12,7 +12,7 @@ const SectionBanner = ({
   return (
     <div 
       id={id}
-      className="relative bg-primary-600 py-6 text-center" 
+      className="relative bg-primary-600 py-10 text-center" 
     >
       {/* Banner Content */}
       <div className="container-custom">

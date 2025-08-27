@@ -57,12 +57,17 @@ const Header = () => {
         // For home, scroll to top
         smoothScrollTo(0)
       } else {
-        // For other sections, scroll directly to the element
+        // For other sections, calculate accurate header offset
         const element = document.getElementById(targetId)
         if (element) {
-          const elementPosition = element.getBoundingClientRect().top + window.pageYOffset
-          const offsetPosition = elementPosition - 80 // Account for fixed header
-          smoothScrollTo(offsetPosition)
+          // Wait to ensure mobile menu is fully closed
+          setTimeout(() => {
+            const elementPosition = element.getBoundingClientRect().top + window.pageYOffset
+            const header = document.querySelector('header')
+            const headerHeight = header ? header.getBoundingClientRect().height : 70
+            const offsetPosition = elementPosition - headerHeight
+            smoothScrollTo(offsetPosition)
+          }, 200)
         }
       }
     }, 150)
@@ -185,23 +190,6 @@ const Header = () => {
                     {item.label}
                   </Link>
                 ))}
-                <Link
-                  href="tel:+14102355706"
-                  className="text-white hover:text-white/80 py-2"
-                  style={{ fontFamily: 'EB Garamond, Times New Roman, serif', fontWeight: 400 }}
-                >
-                  (410) 235-5706
-                </Link>
-                <Link
-                  href="https://www.facebook.com/baltimoremetalcrafters"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-white hover:text-white/80 py-2"
-                  style={{ fontFamily: 'EB Garamond, Times New Roman, serif', fontWeight: 400 }}
-                >
-                  <FiFacebook className="w-4 h-4" />
-                  <span>Facebook</span>
-                </Link>
               </div>
             </nav>
           </motion.div>
