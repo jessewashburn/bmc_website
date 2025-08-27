@@ -1,8 +1,35 @@
+/**
+ * AboutUs Component - Company Information & Values
+ * 
+ * Features:
+ * - Two-column layout (content + features grid)
+ * - Company history and mission statement
+ * - Core values presentation with numbered items
+ * - Professional imagery showcasing expertise
+ * - Responsive design with mobile optimization
+ * 
+ * Content:
+ * - 50-year business history (since 1975)
+ * - Quality, Integrity, Experience, Satisfaction principles
+ * - Professional restoration expertise
+ * - Family business values and customer focus
+ * 
+ * Design:
+ * - Clean, professional layout
+ * - Elegant typography and spacing
+ * - Brand-consistent color scheme
+ * - Subtle animations on scroll
+ */
+
 'use client'
 
 import { motion } from 'framer-motion'
 
-const About = () => {
+const AboutUs = () => {
+  /**
+   * Core company values and principles
+   * Each feature represents a key aspect of Baltimore Metal Crafters' approach
+   */
   const features = [
     {
       number: '01.',
@@ -27,7 +54,7 @@ const About = () => {
   ]
 
   return (
-    <section id="about" className="section-padding bg-white">
+    <section className="section-padding-no-top bg-white">
       <div className="container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* Left Column - Main Content */}
@@ -131,4 +158,4 @@ const About = () => {
   )
 }
 
-export default About
+export default AboutUs

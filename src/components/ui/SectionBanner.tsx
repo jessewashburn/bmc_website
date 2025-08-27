@@ -1,3 +1,26 @@
+/**
+ * SectionBanner Component - Page Section Headers
+ * 
+ * Features:
+ * - Consistent branding across all page sections
+ * - Elegant typography with company fonts
+ * - Gold text on burgundy background for luxury appeal
+ * - Decorative triangle element for visual interest
+ * - Responsive text sizing for all devices
+ * 
+ * Usage:
+ * - Used to introduce each major page section
+ * - Provides visual separation between content areas
+ * - Maintains consistent spacing and hierarchy
+ * - Acts as scroll anchor points for navigation
+ * 
+ * Design:
+ * - Brand colors: Burgundy (#4d1320) background, Gold (#D4AF37) text
+ * - Professional typography: Playfair Display + EB Garamond
+ * - Increased padding (py-10) for prominent appearance
+ * - Bottom triangle decoration for sophisticated touch
+ */
+
 'use client'
 
 const SectionBanner = ({ 

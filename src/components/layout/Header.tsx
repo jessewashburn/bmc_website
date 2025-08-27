@@ -1,3 +1,25 @@
+/**
+ * Header Component - Fixed Navigation Bar
+ * 
+ * Features:
+ * - Fixed positioning that stays at top during scroll
+ * - Responsive design (hamburger menu on mobile)
+ * - Smooth scrolling navigation to page sections
+ * - Social media links (Facebook, Instagram)
+ * - Contact phone number
+ * - Active section detection with intersection observer
+ * 
+ * Navigation:
+ * - Custom smooth scroll implementation with easing
+ * - Dynamic header height calculation for precise positioning
+ * - Mobile menu with animation support
+ * 
+ * Design:
+ * - Burgundy background (#4d1320) matching brand colors
+ * - Gold text accents for elegance
+ * - Professional typography (Playfair Display, EB Garamond)
+ */
+
 'use client'
 
 import { useState, useEffect } from 'react'
@@ -11,15 +33,20 @@ const Header = () => {
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen)
 
+  // Navigation menu items for both desktop and mobile
   const navigationItems = [
     { href: '#home', label: 'Home', id: 'home' },
-    { href: '#about', label: 'About Us', id: 'about' },
-    { href: '#gallery', label: 'Our Work', id: 'gallery' },
-    { href: '#services', label: 'Our Services', id: 'services' },
-    { href: '#contact', label: 'Contact Us', id: 'contact' },
+    { href: '#about-us', label: 'About Us', id: 'about-us' },
+    { href: '#our-work', label: 'Our Work', id: 'our-work' },
+    { href: '#our-services', label: 'Our Services', id: 'our-services' },
+    { href: '#contact-us', label: 'Contact Us', id: 'contact-us' },
   ]
 
-  // Custom smooth scroll function
+  /**
+   * Custom smooth scroll implementation
+   * Uses requestAnimationFrame for 60fps smooth animation
+   * Includes easeInOutQuad easing for natural motion
+   */
   const smoothScrollTo = (targetPosition: number, duration: number = 800) => {
     const startPosition = window.pageYOffset
     const distance = targetPosition - startPosition
@@ -44,6 +71,11 @@ const Header = () => {
     requestAnimationFrame(animation)
   }
 
+  /**
+   * Navigation click handler
+   * Handles smooth scrolling to page sections with proper header offset
+   * Closes mobile menu automatically after navigation
+   */
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
     const targetId = href.replace('#', '')
@@ -73,6 +105,11 @@ const Header = () => {
     }, 150)
   }
 
+  /**
+   * Intersection Observer for active section detection
+   * Updates navigation state based on which section is currently visible
+   * Uses 20% visibility threshold for smooth transitions
+   */
   useEffect(() => {
     const observerOptions = {
       root: null,
@@ -104,17 +141,18 @@ const Header = () => {
   }, [])
 
   return (
+    // Fixed Header with Brand Colors
     <header className="fixed top-0 left-0 right-0 z-50 bg-primary-600 shadow-lg">
       <div className="container-custom">
         <div className="flex items-center justify-between py-3">
-          {/* Company Name */}
+          {/* Company Branding */}
           <Link href="/" className="flex items-center">
             <h1 className="text-2xl md:text-3xl text-white tracking-wide" style={{ fontFamily: 'Playfair Display, Georgia, serif', fontWeight: 400 }}>
               Baltimore Metal Crafters
             </h1>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Navigation Menu */}
           <nav className="hidden lg:flex items-center space-x-8">
             {navigationItems.map((item) => (
               <Link
@@ -129,7 +167,7 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* Contact Phone & Facebook & Menu Button */}
+          {/* Contact Information & Social Media Links */}
           <div className="hidden lg:flex items-center space-x-6">
             <Link
               href="tel:+14102355706"
@@ -168,7 +206,7 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Mobile Navigation */}
+      {/* Mobile Navigation Menu with Animation */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div

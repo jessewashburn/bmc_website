@@ -1,5 +1,31 @@
+/**
+ * Root Layout - Application Configuration & SEO
+ * 
+ * This file configures the entire Next.js application including:
+ * - SEO metadata for search engine optimization
+ * - Social media open graph tags
+ * - Global styles and fonts
+ * - HTML document structure
+ * 
+ * SEO Strategy:
+ * - Optimized for local Baltimore metal restoration searches
+ * - Comprehensive keyword targeting
+ * - Professional business presentation
+ * - Contact information in title for local SEO
+ * 
+ * Performance:
+ * - Modern font loading with Tailwind CSS
+ * - Optimized viewport settings
+ * - Proper meta tags for all devices
+ */
+
 import type { Metadata } from 'next'
 import './globals.css'
+
+/**
+ * SEO Metadata Configuration
+ * Optimized for local search and metal restoration keywords
+ */
 
 export const metadata: Metadata = {
   title: 'Baltimore Metal Crafters | Waverly, MD | 410-235-5706',

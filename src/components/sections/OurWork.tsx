@@ -1,3 +1,25 @@
+/**
+ * OurWork Component - Showcase of Restoration Work
+ * 
+ * Features:
+ * - Responsive grid layout (1-6 columns based on screen size)
+ * - Modal carousel for full-size image viewing
+ * - Hover effects with overlay information
+ * - Keyboard navigation support (arrow keys, escape)
+ * - Contact Us button with smooth scroll integration
+ * 
+ * Gallery Items:
+ * - 12 carefully curated restoration pieces
+ * - Each with title and description
+ * - High-quality before/after showcase
+ * - Professional church, antique, and decorative metal work
+ * 
+ * Design:
+ * - Card-based layout with subtle shadows
+ * - Smooth animations and transitions
+ * - Professional presentation suitable for business website
+ */
+
 'use client'
 
 import { useState } from 'react'
@@ -12,9 +34,14 @@ interface GalleryItem {
   image: string
 }
 
-const Gallery = () => {
+const OurWork = () => {
   const [selectedImage, setSelectedImage] = useState<number | null>(null)
 
+  /**
+   * Gallery items showcasing Baltimore Metal Crafters' restoration work
+   * Each item represents a completed project with professional photography
+   * Covers various specialties: church items, antiques, decorative pieces
+   */
   const galleryItems: GalleryItem[] = [
     {
       id: 1,
@@ -90,6 +117,7 @@ const Gallery = () => {
     }
   ]
 
+  // Navigation functions for modal carousel
   const nextImage = () => {
     if (selectedImage !== null) {
       setSelectedImage((selectedImage + 1) % galleryItems.length)
@@ -102,6 +130,7 @@ const Gallery = () => {
     }
   }
 
+  // Keyboard navigation support for accessibility
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') setSelectedImage(null)
     if (e.key === 'ArrowRight') nextImage()
@@ -111,7 +140,7 @@ const Gallery = () => {
   return (
     <section className="section-padding-no-top bg-neutral-50">
       <div className="container-custom">
-        {/* Gallery Grid */}
+        {/* Responsive Gallery Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
           {galleryItems.map((item, index) => (
             <motion.div
@@ -143,7 +172,7 @@ const Gallery = () => {
           ))}
         </div>
 
-        {/* Contact Message */}
+        {/* Call-to-Action Section */}
         <div className="text-center mt-12 space-y-4">
           <p className="text-neutral-700 text-sm max-w-2xl mx-auto leading-relaxed">
             Thank you for taking the time to view our past projects. If you are pleased with our work, feel free to contact us today and let us make something amazing for you!
@@ -152,7 +181,7 @@ const Gallery = () => {
             className="px-6 py-3 text-white font-medium text-sm rounded transition-colors"
             style={{ backgroundColor: '#4d1320' }}
             onClick={() => {
-              const contactSection = document.getElementById('contact');
+              const contactSection = document.getElementById('contact-us');
               if (contactSection) {
                 // Wait to ensure any animations are complete
                 setTimeout(() => {
@@ -195,7 +224,7 @@ const Gallery = () => {
           </button>
         </div>
 
-        {/* Modal Carousel */}
+        {/* Full-Screen Modal Carousel */}
         <AnimatePresence>
           {selectedImage !== null && (
             <motion.div
@@ -274,4 +303,4 @@ const Gallery = () => {
   )
 }
 
-export default Gallery
+export default OurWork

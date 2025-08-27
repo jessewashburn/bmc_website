@@ -1,9 +1,33 @@
+/**
+ * ContactUs Component - Business Contact Information
+ * 
+ * Features:
+ * - Four-column contact information grid
+ * - Workshop and pickup location details
+ * - Direct phone and email contact methods
+ * - Professional presentation with icons
+ * - Mobile-responsive design with Google Maps integration
+ * 
+ * Contact Methods:
+ * - Workshop address (2818 Loch Raven Road, Waverly, Baltimore)
+ * - Pickup location (Butler, Maryland area)
+ * - Direct phone line for estimates (410) 235-5706
+ * - Email contact for inquiries
+ * 
+ * Design:
+ * - Clean, professional layout
+ * - Brand-colored icons for visual consistency
+ * - Grouped information for easy scanning
+ * - Responsive grid that stacks on mobile
+ * - Interactive Google Maps integration
+ */
+
 'use client'
 
 import { motion } from 'framer-motion'
 import { FiPhone, FiMail, FiMapPin, FiEdit } from 'react-icons/fi'
 
-const Contact = () => {
+const ContactUs = () => {
   return (
     <section className="section-padding-no-top bg-neutral-50">
         <div className="container-custom">
@@ -124,7 +148,7 @@ const Contact = () => {
               </motion.div>
             </div>
 
-            {/* Map */}
+            {/* Google Maps Integration */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -149,4 +173,4 @@ const Contact = () => {
   )
 }
 
-export default Contact
+export default ContactUs

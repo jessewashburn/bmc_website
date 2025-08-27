@@ -1,3 +1,24 @@
+/**
+ * Footer Component - Site Footer with Business Information
+ * 
+ * Features:
+ * - Simple, professional design
+ * - Copyright notice with business span (1975-2025)
+ * - Consistent brand colors and typography
+ * - Centered layout for balanced appearance
+ * 
+ * Content:
+ * - 50-year business heritage display
+ * - Legal copyright information
+ * - Professional presentation
+ * 
+ * Design:
+ * - Burgundy background matching header
+ * - Gold text for brand consistency
+ * - EB Garamond font for elegance
+ * - Minimal, clean layout
+ */
+
 'use client'
 
 const Footer = () => {
