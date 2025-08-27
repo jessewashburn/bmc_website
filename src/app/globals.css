@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    height: 100%;
+  }
+  
+  body {
+    @apply bg-neutral-200 text-neutral-800 antialiased;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.428571429;
+    height: 100%;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Playfair Display", "Georgia", "Times New Roman", serif;
+    font-weight: normal;
+    line-height: 1.1;
+    color: #333;
+  }
+
+  h1 {
+    font-size: 45px;
+    line-height: 48px;
+  }
+
+  h2 {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  h3 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  h4 {
+    font-size: 24px;
+    line-height: 25px;
+  }
+
+  h5 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  h6 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  a {
+    color: #3282e6;
+  }
+
+  a:hover, a:focus {
+    color: #165db5;
+    text-decoration: underline;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-neutral-100 text-neutral-900 px-6 py-3 rounded-lg font-medium hover:bg-neutral-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-neutral-500 focus:ring-offset-2;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-primary-600 text-primary-600 px-6 py-3 rounded-lg font-medium hover:bg-primary-600 hover:text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+  
+  .section-padding {
+    @apply py-16 lg:py-24;
+  }
+  
+  .section-padding-no-top {
+    @apply pb-16 lg:pb-24 pt-8 lg:pt-12;
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300;
+  }
+  
+  .heading-1 {
+    @apply text-4xl lg:text-6xl font-bold text-neutral-900;
+  }
+  
+  .heading-2 {
+    @apply text-3xl lg:text-5xl font-bold text-neutral-900;
+  }
+  
+  .heading-3 {
+    @apply text-2xl lg:text-3xl font-semibold text-neutral-900;
+  }
+  
+  .body-large {
+    @apply text-lg lg:text-xl text-neutral-700 leading-relaxed;
+  }
+  
+  .metallic-gradient {
+    background: linear-gradient(135deg, #cd7f32 0%, #b5a642 25%, #b87333 50%, #c0c0c0 75%, #ffd700 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

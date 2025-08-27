@@ -1,0 +1,185 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+import Link from 'next/link'
+import { motion, AnimatePresence } from 'framer-motion'
+import { FiMenu, FiX, FiPhone, FiFacebook } from 'react-icons/fi'
+
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen)
+
+  const navigationItems = [
+    { href: '#home', label: 'Home', id: 'home' },
+    { href: '#about', label: 'About Us', id: 'about' },
+    { href: '#gallery', label: 'Our Work', id: 'gallery' },
+    { href: '#services', label: 'Our Services', id: 'services' },
+    { href: '#contact', label: 'Contact Us', id: 'contact' },
+  ]
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault()
+    const targetId = href.replace('#', '')
+    
+    if (targetId === 'home') {
+      // For home, scroll to top
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      })
+    } else {
+      // For other sections, scroll directly to the element (now the banner)
+      const element = document.getElementById(targetId)
+      if (element) {
+        element.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        })
+      }
+    }
+    
+    // Close mobile menu if open
+    setIsMenuOpen(false)
+  }
+
+  useEffect(() => {
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -80% 0px', // Trigger when section is 20% visible
+      threshold: 0
+    }
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id)
+        }
+      })
+    }
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions)
+
+    // Observe all sections
+    navigationItems.forEach((item) => {
+      const element = document.querySelector(item.href)
+      if (element) {
+        observer.observe(element)
+      }
+    })
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [])
+
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 bg-primary-600 shadow-lg">
+      <div className="container-custom">
+        <div className="flex items-center justify-between py-3">
+          {/* Company Name */}
+          <Link href="/" className="flex items-center">
+            <h1 className="text-2xl md:text-3xl text-white tracking-wide" style={{ fontFamily: 'Playfair Display, Georgia, serif', fontWeight: 400 }}>
+              Baltimore Metal Crafters
+            </h1>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden lg:flex items-center space-x-8">
+            {navigationItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
+                className={`text-white hover:text-white/80 transition-all duration-200 text-base relative ${
+                  activeSection === item.id ? 'border-b-2 border-white pb-1' : ''
+                }`}
+                style={{ fontFamily: 'EB Garamond, Times New Roman, serif', fontWeight: 400 }}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Contact Phone & Facebook & Menu Button */}
+          <div className="hidden lg:flex items-center space-x-6">
+            <Link
+              href="tel:+14102355706"
+              className="flex items-center text-white hover:text-white/80 text-base"
+              style={{ fontFamily: 'EB Garamond, Times New Roman, serif', fontWeight: 400 }}
+            >
+              (410) 235-5706
+            </Link>
+            
+            <Link
+              href="https://www.facebook.com/baltimoremetalcrafters"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-white/80 transition-colors"
+            >
+              <FiFacebook className="w-5 h-5" />
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={toggleMenu}
+            className="lg:hidden p-2 text-white hover:text-white/80 transition-colors"
+          >
+            {isMenuOpen ? <FiX className="w-6 h-6" /> : <FiMenu className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Navigation */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="lg:hidden bg-primary-700 border-t border-primary-500"
+          >
+            <nav className="container-custom py-4">
+              <div className="flex flex-col space-y-4">
+                {navigationItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={`text-white hover:text-white/80 py-2 transition-all duration-200 ${
+                      activeSection === item.id ? 'border-b border-white pb-2' : ''
+                    }`}
+                    style={{ fontFamily: 'EB Garamond, Times New Roman, serif', fontWeight: 400 }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <Link
+                  href="tel:+14102355706"
+                  className="text-white hover:text-white/80 py-2"
+                  style={{ fontFamily: 'EB Garamond, Times New Roman, serif', fontWeight: 400 }}
+                >
+                  (410) 235-5706
+                </Link>
+                <Link
+                  href="https://www.facebook.com/baltimoremetalcrafters"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-2 text-white hover:text-white/80 py-2"
+                  style={{ fontFamily: 'EB Garamond, Times New Roman, serif', fontWeight: 400 }}
+                >
+                  <FiFacebook className="w-4 h-4" />
+                  <span>Facebook</span>
+                </Link>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  )
+}
+
+export default Header
