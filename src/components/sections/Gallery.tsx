@@ -51,6 +51,42 @@ const Gallery = () => {
       title: 'Brass Restoration Work',
       description: 'Various brass items showcasing our restoration expertise.',
       image: '/images/gallery/026.jpg'
+    },
+    {
+      id: 7,
+      title: 'Faux Finishes',
+      description: 'Decorative faux finish restoration work.',
+      image: '/images/gallery/fauxfinishes1-900x840.jpg'
+    },
+    {
+      id: 8,
+      title: 'Frog and Friends',
+      description: 'Whimsical bronze restoration featuring decorative frogs.',
+      image: '/images/gallery/frogandfriendsBMC-960x1280.jpg'
+    },
+    {
+      id: 9,
+      title: 'Church Pulpit Restoration',
+      description: 'Ornate church pulpit restored to beautiful condition.',
+      image: '/images/gallery/pulpit-700x932.jpg'
+    },
+    {
+      id: 10,
+      title: 'Silverware Collection',
+      description: 'Fine silverware set professionally polished and restored.',
+      image: '/images/gallery/silverware-960x719.jpg'
+    },
+    {
+      id: 11,
+      title: 'Brass Group Collection',
+      description: 'Extensive brass restoration showcasing various pieces.',
+      image: '/images/gallery/brassgroup10x61.jpg'
+    },
+    {
+      id: 12,
+      title: 'Lawn Sculpture',
+      description: 'Outdoor metal sculpture restoration and refinishing.',
+      image: '/images/gallery/lawn-sculpture-600x904.jpg'
     }
   ]
 
@@ -76,7 +112,7 @@ const Gallery = () => {
     <section className="section-padding-no-top bg-neutral-50">
       <div className="container-custom">
         {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6">
           {galleryItems.map((item, index) => (
             <motion.div
               key={item.id}
@@ -110,7 +146,7 @@ const Gallery = () => {
         {/* Contact Message */}
         <div className="text-center mt-12 space-y-4">
           <p className="text-neutral-700 text-sm max-w-2xl mx-auto leading-relaxed">
-            Thank you for taking the time to view our past projects. If you are pleased with our work, but have to contact us today and let us make something amazing for you!
+            Thank you for taking the time to view our past projects. If you are pleased with our work, feel free to contact us today and let us make something amazing for you!
           </p>
           <button 
             className="px-6 py-3 text-white font-medium text-sm rounded transition-colors"

@@ -70,8 +70,8 @@ const ServicesSimple = () => {
                   viewport={{ once: true }}
                   className="flex items-center space-x-3"
                 >
-                  <FiCheck className="w-5 h-5 text-primary-600 flex-shrink-0" />
-                  <span className="text-neutral-700 text-sm font-semibold">{service}</span>
+                  <FiCheck className="w-5 h-5 text-primary-700 flex-shrink-0 font-bold" style={{ strokeWidth: 3 }} />
+                  <span className="text-neutral-800 text-sm font-bold">{service}</span>
                 </motion.div>
               ))}
             </div>
@@ -117,8 +117,8 @@ const ServicesSimple = () => {
                   viewport={{ once: true }}
                   className="flex items-center space-x-3"
                 >
-                  <FiCheck className="w-5 h-5 text-primary-600 flex-shrink-0" />
-                  <span className="text-neutral-700 text-sm font-semibold">{item}</span>
+                  <FiCheck className="w-5 h-5 text-primary-700 flex-shrink-0 font-bold" style={{ strokeWidth: 3 }} />
+                  <span className="text-neutral-800 text-sm font-bold">{item}</span>
                 </motion.div>
               ))}
             </div>

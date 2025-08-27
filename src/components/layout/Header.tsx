@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
-import { FiMenu, FiX, FiPhone, FiFacebook } from 'react-icons/fi'
+import { FiMenu, FiX, FiPhone, FiFacebook, FiInstagram } from 'react-icons/fi'
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -113,12 +113,21 @@ const Header = () => {
             </Link>
             
             <Link
-              href="https://www.facebook.com/baltimoremetalcrafters"
+              href="https://www.facebook.com/profile.php?id=61576202851390"
               target="_blank"
               rel="noopener noreferrer"
               className="text-white hover:text-white/80 transition-colors"
             >
               <FiFacebook className="w-5 h-5" />
+            </Link>
+            
+            <Link
+              href="https://www.instagram.com/baltimoremetalcrafters/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white hover:text-white/80 transition-colors"
+            >
+              <FiInstagram className="w-5 h-5" />
             </Link>
           </div>
 
