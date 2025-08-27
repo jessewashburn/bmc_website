@@ -11,7 +11,7 @@ const Footer = () => {
             color: '#D4AF37'
           }}
         >
-          © 1975-2025 Baltimore Metal Crafters | Website Design by Jesse Washburn
+          © 1975-2025 Baltimore Metal Crafters
         </p>
       </div>
     </footer>

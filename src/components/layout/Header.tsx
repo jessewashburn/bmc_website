@@ -19,29 +19,53 @@ const Header = () => {
     { href: '#contact', label: 'Contact Us', id: 'contact' },
   ]
 
+  // Custom smooth scroll function
+  const smoothScrollTo = (targetPosition: number, duration: number = 800) => {
+    const startPosition = window.pageYOffset
+    const distance = targetPosition - startPosition
+    let startTime: number | null = null
+
+    const animation = (currentTime: number) => {
+      if (startTime === null) startTime = currentTime
+      const timeElapsed = currentTime - startTime
+      const run = easeInOutQuad(timeElapsed, startPosition, distance, duration)
+      window.scrollTo(0, run)
+      if (timeElapsed < duration) requestAnimationFrame(animation)
+    }
+
+    // Easing function for smooth animation
+    const easeInOutQuad = (t: number, b: number, c: number, d: number) => {
+      t /= d / 2
+      if (t < 1) return (c / 2) * t * t + b
+      t--
+      return (-c / 2) * (t * (t - 2) - 1) + b
+    }
+
+    requestAnimationFrame(animation)
+  }
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
     const targetId = href.replace('#', '')
     
-    if (targetId === 'home') {
-      // For home, scroll to top
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      })
-    } else {
-      // For other sections, scroll directly to the element (now the banner)
-      const element = document.getElementById(targetId)
-      if (element) {
-        element.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        })
-      }
-    }
-    
     // Close mobile menu if open
     setIsMenuOpen(false)
+    
+    // Add a small delay to ensure menu closes before scrolling
+    setTimeout(() => {
+      if (targetId === 'home') {
+        // For home, scroll to top
+        smoothScrollTo(0)
+      } else {
+        // For other sections, scroll directly to the element
+        const element = document.getElementById(targetId)
+        if (element) {
+          const elementPosition = element.getBoundingClientRect().top + window.pageYOffset
+          const offsetPosition = elementPosition - 80 // Account for fixed header
+          smoothScrollTo(offsetPosition)
+        }
+      }
+    }, 150)
   }
 
   useEffect(() => {
@@ -92,9 +116,7 @@ const Header = () => {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className={`text-white hover:text-white/80 transition-all duration-200 text-base relative ${
-                  activeSection === item.id ? 'border-b-2 border-white pb-1' : ''
-                }`}
+                className="text-white hover:text-white/80 transition-all duration-200 text-base relative"
                 style={{ fontFamily: 'EB Garamond, Times New Roman, serif', fontWeight: 400 }}
               >
                 {item.label}
@@ -157,9 +179,7 @@ const Header = () => {
                     key={item.href}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className={`text-white hover:text-white/80 py-2 transition-all duration-200 ${
-                      activeSection === item.id ? 'border-b border-white pb-2' : ''
-                    }`}
+                    className="text-white hover:text-white/80 py-2 transition-all duration-200"
                     style={{ fontFamily: 'EB Garamond, Times New Roman, serif', fontWeight: 400 }}
                   >
                     {item.label}

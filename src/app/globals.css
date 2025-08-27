@@ -4,9 +4,18 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: smooth !important;
     scroll-padding-top: 80px;
     height: 100%;
+  }
+  
+  *, *::before, *::after {
+    scroll-behavior: smooth !important;
+  }
+  
+  /* Force smooth scrolling on all elements */
+  body, html {
+    scroll-behavior: smooth !important;
   }
   
   body {
@@ -15,6 +24,15 @@
     font-size: 14px;
     line-height: 1.428571429;
     height: 100%;
+  }
+
+  /* Override default link styling for header navigation only */
+  header nav a, header nav a:visited, header nav a:active, header nav a:focus {
+    color: white !important;
+  }
+  
+  header nav a:hover {
+    color: rgba(255, 255, 255, 0.8) !important;
   }
 
   h1, h2, h3, h4, h5, h6 {
