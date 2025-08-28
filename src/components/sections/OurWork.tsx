@@ -161,7 +161,7 @@ const OurWork = () => {
         {/* Call-to-Action Section */}
         <div className="text-center mt-12 space-y-4">
           <p className="text-neutral-700 text-sm max-w-2xl mx-auto leading-relaxed">
-            Thank you for taking the time to view our past projects. If you are pleased with our work, feel free to contact us today and let us make something amazing for you!
+            Thank you for taking the time to view our past projects. If you are pleased with our work, feel free to contact us today, and let us make something amazing for you!
           </p>
           <button 
             className={`px-6 py-3 text-white font-medium text-sm rounded transition-colors ${styles.galleryBackground}`}
