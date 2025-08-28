@@ -138,7 +138,7 @@ const Header = () => {
     return () => {
       observer.disconnect()
     }
-  }, [])
+  }, [navigationItems])
 
   return (
     // Fixed Header with Brand Colors

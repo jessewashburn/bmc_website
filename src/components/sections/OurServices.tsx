@@ -152,7 +152,7 @@ const OurServices = () => {
           {/* Call-to-Action Section */}
           <div className="text-center mt-12 space-y-4">
             <p className="text-neutral-700 text-sm max-w-2xl mx-auto leading-relaxed">
-              Don't see what you're looking for? Contact us for a custom job!
+              Don&apos;t see what you&apos;re looking for? Contact us for a custom job!
             </p>
             <button 
               className="px-6 py-3 text-white font-medium text-sm rounded transition-colors"
