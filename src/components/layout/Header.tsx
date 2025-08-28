@@ -1,23 +1,8 @@
 /**
  * Header Component - Fixed Navigation Bar
  * 
- * Features:
- * - Fixed positioning that stays at top during scroll
- * - Responsive design (hamburger menu on mobile)
- * - Smooth scrolling navigation to page sections
- * - Social media links (Facebook, Instagram)
- * - Contact phone number
- * - Active section detection with intersection observer
- * 
- * Navigation:
- * - Custom smooth scroll implementation with easing
- * - Dynamic header height calculation for precise positioning
- * - Mobile menu with animation support
- * 
- * Design:
- * - Burgundy background (#4d1320) matching brand colors
- * - Gold text accents for elegance
- * - Professional typography (Playfair Display, EB Garamond)
+ * Fixed positioning with responsive design, smooth scrolling navigation,
+ * social media links, and active section detection.
  */
 
 'use client'
@@ -26,6 +11,7 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiMenu, FiX, FiPhone, FiFacebook, FiInstagram } from 'react-icons/fi'
+import styles from '@/styles/components/Header.module.css'
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -147,7 +133,7 @@ const Header = () => {
         <div className="flex items-center justify-between py-3">
           {/* Company Branding */}
           <Link href="/" className="flex items-center">
-            <h1 className="text-2xl md:text-3xl text-white tracking-wide" style={{ fontFamily: 'Playfair Display, Georgia, serif', fontWeight: 400 }}>
+            <h1 className={`text-2xl md:text-3xl text-white tracking-wide ${styles.companyName}`}>
               Baltimore Metal Crafters
             </h1>
           </Link>
@@ -159,8 +145,7 @@ const Header = () => {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="text-white hover:text-white/80 transition-all duration-200 text-base relative"
-                style={{ fontFamily: 'EB Garamond, Times New Roman, serif', fontWeight: 400 }}
+                className={`text-white hover:text-white/80 transition-all duration-200 text-base relative ${styles.navItem}`}
               >
                 {item.label}
               </Link>
@@ -171,8 +156,7 @@ const Header = () => {
           <div className="hidden lg:flex items-center space-x-6">
             <Link
               href="tel:+14102355706"
-              className="flex items-center text-white hover:text-white/80 text-base"
-              style={{ fontFamily: 'EB Garamond, Times New Roman, serif', fontWeight: 400 }}
+              className={`flex items-center text-white hover:text-white/80 text-base ${styles.contactInfo}`}
             >
               (410) 235-5706
             </Link>
@@ -222,8 +206,7 @@ const Header = () => {
                     key={item.href}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
-                    className="text-white hover:text-white/80 py-2 transition-all duration-200"
-                    style={{ fontFamily: 'EB Garamond, Times New Roman, serif', fontWeight: 400 }}
+                    className={`text-white hover:text-white/80 py-2 transition-all duration-200 ${styles.mobileNavItem}`}
                   >
                     {item.label}
                   </Link>

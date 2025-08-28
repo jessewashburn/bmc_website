@@ -1,0 +1,27 @@
+/**
+ * Header Component Styles
+ */
+
+/* Company Branding */
+.companyName {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+/* Navigation Items */
+.navItem {
+  font-family: var(--font-subheading);
+  font-weight: 400;
+}
+
+/* Contact Information */
+.contactInfo {
+  font-family: var(--font-subheading);
+  font-weight: 400;
+}
+
+/* Mobile Navigation */
+.mobileNavItem {
+  font-family: var(--font-subheading);
+  font-weight: 400;
+}

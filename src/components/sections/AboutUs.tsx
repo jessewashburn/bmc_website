@@ -1,27 +1,14 @@
 /**
  * AboutUs Component - Company Information
  * 
- * Features:
- * - Single-column layout focused on company story
- * - Company history and mission statement
- * - Professional restoration expertise
- * - Responsive design with mobile optimization
- * 
- * Content:
- * - 50-year business history (since 1975)
- * - Professional restoration expertise
- * - Family business values and customer focus
- * 
- * Design:
- * - Clean, professional layout
- * - Elegant typography and spacing
- * - Brand-consistent color scheme
- * - Subtle animations on scroll
+ * Showcases company history, mission, and 50 years of expertise
+ * in metal restoration with clean, professional layout.
  */
 
 'use client'
 
 import { motion } from 'framer-motion'
+import styles from '@/styles/components/AboutUs.module.css'
 
 const AboutUs = () => {
   return (
@@ -36,21 +23,13 @@ const AboutUs = () => {
             className="space-y-6"
           >
             <h2 
-              className="text-3xl md:text-4xl lg:text-5xl font-normal leading-tight"
-              style={{ 
-                fontFamily: 'Playfair Display, Georgia, serif',
-                color: '#333'
-              }}
+              className={`text-3xl md:text-4xl lg:text-5xl font-normal leading-tight ${styles.mainHeading}`}
             >
               Hello! We are Baltimore Metal Crafters
             </h2>
             
             <h3 
-              className="text-lg md:text-xl font-medium"
-              style={{ 
-                fontFamily: 'EB Garamond, Times New Roman, serif',
-                color: '#8b1538'
-              }}
+              className={`text-lg md:text-xl font-medium ${styles.subtitle}`}
             >
               Metal Crafting Shop Located in Waverly, MD.
             </h3>

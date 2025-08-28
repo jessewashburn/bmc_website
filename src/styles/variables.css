@@ -1,0 +1,24 @@
+/**
+ * CSS Custom Properties (Variables)
+ * Shared brand colors, fonts, and design tokens
+ */
+
+:root {
+  /* Brand Colors */
+  --color-primary: #4d1320;        /* Burgundy */
+  --color-accent: #8b1538;         /* Dark Red */
+  --color-gold: #D4AF37;           /* Gold */
+  --color-neutral-dark: #333;      /* Dark Gray */
+  --color-neutral-light: #757575;  /* Light Gray */
+  
+  /* Typography */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-subheading: 'EB Garamond', Times New Roman, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  
+  /* Common Measurements */
+  --header-height: 70px;
+  --border-radius: 8px;
+  --shadow-light: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.15);
+}

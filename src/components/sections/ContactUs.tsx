@@ -1,31 +1,15 @@
 /**
  * ContactUs Component - Business Contact Information
  * 
- * Features:
- * - Four-column contact information grid
- * - Workshop and pickup location details
- * - Direct phone and email contact methods
- * - Professional presentation with icons
- * - Mobile-responsive design with Google Maps integration
- * 
- * Contact Methods:
- * - Workshop address (2818 Loch Raven Road, Waverly, Baltimore)
- * - Pickup location (Butler, Maryland area)
- * - Direct phone line for estimates (410) 235-5706
- * - Email contact for inquiries
- * 
- * Design:
- * - Clean, professional layout
- * - Brand-colored icons for visual consistency
- * - Grouped information for easy scanning
- * - Responsive grid that stacks on mobile
- * - Interactive Google Maps integration
+ * Four-column grid layout with workshop location, pickup information,
+ * phone/email contact, and embedded Google Maps.
  */
 
 'use client'
 
 import { motion } from 'framer-motion'
 import { FiPhone, FiMail, FiMapPin, FiEdit } from 'react-icons/fi'
+import styles from '@/styles/components/ContactUs.module.css'
 
 const ContactUs = () => {
   return (
@@ -46,11 +30,7 @@ const ContactUs = () => {
                   <FiMapPin size={24} className="text-white" />
                 </div>
                 <h3 
-                  className="text-lg font-medium mb-2"
-                  style={{ 
-                    fontFamily: 'Playfair Display, Georgia, serif',
-                    color: '#4d1320'
-                  }}
+                  className={`text-lg font-medium mb-2 ${styles.contactHeading}`}
                 >
                   OUR WORKSHOP
                 </h3>
@@ -73,11 +53,7 @@ const ContactUs = () => {
                   <FiMapPin size={24} className="text-white" />
                 </div>
                 <h3 
-                  className="text-lg font-medium mb-2"
-                  style={{ 
-                    fontFamily: 'Playfair Display, Georgia, serif',
-                    color: '#4d1320'
-                  }}
+                  className={`text-lg font-medium mb-2 ${styles.contactHeading}`}
                 >
                   PICKUP LOCATION
                 </h3>
@@ -99,11 +75,7 @@ const ContactUs = () => {
                   <FiPhone size={24} className="text-white" />
                 </div>
                 <h3 
-                  className="text-lg font-medium mb-2"
-                  style={{ 
-                    fontFamily: 'Playfair Display, Georgia, serif',
-                    color: '#4d1320'
-                  }}
+                  className={`text-lg font-medium mb-2 ${styles.contactHeading}`}
                 >
                   CALL US
                 </h3>
@@ -129,11 +101,7 @@ const ContactUs = () => {
                   <FiEdit size={24} className="text-white" />
                 </div>
                 <h3 
-                  className="text-lg font-medium mb-2"
-                  style={{ 
-                    fontFamily: 'Playfair Display, Georgia, serif',
-                    color: '#4d1320'
-                  }}
+                  className={`text-lg font-medium mb-2 ${styles.contactHeading}`}
                 >
                   EMAIL US
                 </h3>
@@ -160,7 +128,7 @@ const ContactUs = () => {
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3086.8524449234447!2d-76.58436998478754!3d39.32776997950707!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c8046f4cc74f75%3A0x6e8b7b1e4d4f4f4f!2s2818%20Loch%20Raven%20Rd%2C%20Baltimore%2C%20MD%2021218!5e0!3m2!1sen!2sus!4v1635000000000!5m2!1sen!2sus"
                 width="100%"
                 height="100%"
-                style={{ border: 0 }}
+                className={styles.mapFrame}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

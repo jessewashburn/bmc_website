@@ -1,23 +1,8 @@
 /**
  * OurWork Component - Showcase of Restoration Work
  * 
- * Features:
- * - Responsive grid layout (1-6 columns based on screen size)
- * - Modal carousel for full-size image viewing
- * - Hover effects with overlay information
- * - Keyboard navigation support (arrow keys, escape)
- * - Contact Us button with smooth scroll integration
- * 
- * Gallery Items:
- * - 12 carefully curated restoration pieces
- * - Each with title and description
- * - High-quality before/after showcase
- * - Professional church, antique, and decorative metal work
- * 
- * Design:
- * - Card-based layout with subtle shadows
- * - Smooth animations and transitions
- * - Professional presentation suitable for business website
+ * Responsive gallery with modal carousel, hover effects, and keyboard navigation.
+ * Features 12 curated restoration pieces with professional presentation.
  */
 
 'use client'
@@ -26,6 +11,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
 import { FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
+import styles from '@/styles/components/OurWork.module.css'
 
 interface GalleryItem {
   id: number
@@ -178,8 +164,7 @@ const OurWork = () => {
             Thank you for taking the time to view our past projects. If you are pleased with our work, feel free to contact us today and let us make something amazing for you!
           </p>
           <button 
-            className="px-6 py-3 text-white font-medium text-sm rounded transition-colors"
-            style={{ backgroundColor: '#4d1320' }}
+            className={`px-6 py-3 text-white font-medium text-sm rounded transition-colors ${styles.galleryBackground}`}
             onClick={() => {
               const contactSection = document.getElementById('contact-us');
               if (contactSection) {
@@ -285,7 +270,7 @@ const OurWork = () => {
 
               {/* Image Info */}
               <div className="absolute bottom-4 left-4 right-4 text-center">
-                <h3 className="text-white text-xl font-medium mb-2" style={{ fontFamily: 'Playfair Display, Georgia, serif' }}>
+                <h3 className={`text-white text-xl font-medium mb-2 ${styles.overlayText}`}>
                   {galleryItems[selectedImage].title}
                 </h3>
                 <p className="text-white/80 text-sm">

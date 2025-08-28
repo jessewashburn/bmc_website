@@ -1,0 +1,14 @@
+/**
+ * ContactUs Component Styles
+ */
+
+/* Contact item headings */
+.contactHeading {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+}
+
+/* Google Maps iframe */
+.mapFrame {
+  border: 0;
+}

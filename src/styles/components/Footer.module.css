@@ -1,0 +1,15 @@
+/**
+ * Footer Component Styles
+ */
+
+/* Footer background */
+.footerBackground {
+  background-color: var(--color-primary);
+}
+
+/* Footer text */
+.footerText {
+  font-family: var(--font-subheading);
+  font-weight: 300;
+  color: var(--color-gold);
+}

@@ -1,24 +1,8 @@
 /**
  * Home Component - Homepage Hero Section
  * 
- * Features:
- * - Full-screen background image showcase
- * - Responsive image display (cover on mobile, contain on desktop)
- * - High-quality background showcasing company work
- * - Black background for letterboxing effect on desktop
- * - Optimized loading with Next.js Image component
- * 
- * Design Strategy:
- * - Mobile: Image covers full screen for impact
- * - Desktop: Image maintains aspect ratio with black borders
- * - Priority loading for optimal performance
- * - Clean, minimal approach letting work speak for itself
- * 
- * Purpose:
- * - First impression for visitors
- * - Showcases quality of restoration work
- * - Professional, elegant presentation
- * - Sets tone for luxury craftsmanship brand
+ * Full-screen background image showcase with responsive display
+ * and optimized loading for professional first impression.
  */
 
 'use client'

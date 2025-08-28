@@ -1,0 +1,15 @@
+/**
+ * AboutUs Component Styles
+ */
+
+/* Main heading */
+.mainHeading {
+  font-family: var(--font-heading);
+  color: var(--color-neutral-dark);
+}
+
+/* Subtitle */
+.subtitle {
+  font-family: var(--font-subheading);
+  color: var(--color-accent);
+}

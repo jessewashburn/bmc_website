@@ -1,30 +1,15 @@
 /**
  * OurServices Component - Service Offerings Overview
  * 
- * Features:
- * - Two-column layout showcasing services and items restored
- * - Professional service list with check icons
- * - Clear categorization of expertise areas
- * - Responsive grid design for all screen sizes
- * - Smooth scroll animations on content reveal
- * 
- * Content:
- * - 8 core services: polishing, lacquering, plating, etc.
- * - 7 item categories: fireplace equipment, silver, chandeliers, etc.
- * - Professional presentation of 50 years of expertise
- * - Comprehensive restoration capabilities
- * 
- * Design:
- * - Clean, professional layout
- * - Consistent typography and spacing
- * - Check icons for easy scanning
- * - Subtle animations for engagement
+ * Two-section layout showcasing 8 core services and 7 item categories
+ * with professional presentation and smooth scroll animations.
  */
 
 'use client'
 
 import { motion } from 'framer-motion'
 import { FiCheck } from 'react-icons/fi'
+import styles from '@/styles/components/OurServices.module.css'
 
 const OurServices = () => {
   // Core restoration services offered by Baltimore Metal Crafters
@@ -63,20 +48,12 @@ const OurServices = () => {
             className="mb-12"
           >
             <h2 
-              className="text-2xl md:text-3xl font-normal mb-4"
-              style={{ 
-                fontFamily: 'Playfair Display, Georgia, serif',
-                color: '#333'
-              }}
+              className={`text-2xl md:text-3xl font-normal mb-4 ${styles.sectionHeading}`}
             >
               Some of the services we offer
             </h2>
             <h3 
-              className="text-lg font-medium mb-6"
-              style={{ 
-                fontFamily: 'EB Garamond, Times New Roman, serif',
-                color: '#8b1538'
-              }}
+              className={`text-lg font-medium mb-6 ${styles.sectionSubtitle}`}
             >
               The main metal crafting services we specialize in.
             </h3>
@@ -95,7 +72,7 @@ const OurServices = () => {
                   viewport={{ once: true }}
                   className="flex items-center space-x-3"
                 >
-                  <FiCheck className="w-5 h-5 text-primary-700 flex-shrink-0 font-bold" style={{ strokeWidth: 3 }} />
+                  <FiCheck className={`w-5 h-5 text-primary-700 flex-shrink-0 font-bold ${styles.checkIcon}`} />
                   <span className="text-neutral-800 text-sm font-bold">{service}</span>
                 </motion.div>
               ))}
@@ -110,20 +87,12 @@ const OurServices = () => {
             viewport={{ once: true }}
           >
             <h2 
-              className="text-2xl md:text-3xl font-normal mb-4"
-              style={{ 
-                fontFamily: 'Playfair Display, Georgia, serif',
-                color: '#333'
-              }}
+              className={`text-2xl md:text-3xl font-normal mb-4 ${styles.sectionHeading}`}
             >
               Some of the items we restore
             </h2>
             <h3 
-              className="text-lg font-medium mb-6"
-              style={{ 
-                fontFamily: 'EB Garamond, Times New Roman, serif',
-                color: '#8b1538'
-              }}
+              className={`text-lg font-medium mb-6 ${styles.sectionSubtitle}`}
             >
               The main items that we work on.
             </h3>
@@ -142,7 +111,7 @@ const OurServices = () => {
                   viewport={{ once: true }}
                   className="flex items-center space-x-3"
                 >
-                  <FiCheck className="w-5 h-5 text-primary-700 flex-shrink-0 font-bold" style={{ strokeWidth: 3 }} />
+                  <FiCheck className={`w-5 h-5 text-primary-700 flex-shrink-0 font-bold ${styles.checkIcon}`} />
                   <span className="text-neutral-800 text-sm font-bold">{item}</span>
                 </motion.div>
               ))}
@@ -155,8 +124,7 @@ const OurServices = () => {
               Don&apos;t see what you&apos;re looking for? Contact us for a custom job!
             </p>
             <button 
-              className="px-6 py-3 text-white font-medium text-sm rounded transition-colors"
-              style={{ backgroundColor: '#4d1320' }}
+              className={`px-6 py-3 text-white font-medium text-sm rounded transition-colors ${styles.ctaButton}`}
               onClick={() => {
                 const contactSection = document.getElementById('contact-us');
                 if (contactSection) {

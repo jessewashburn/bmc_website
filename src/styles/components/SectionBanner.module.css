@@ -1,0 +1,22 @@
+/**
+ * SectionBanner Component Styles
+ */
+
+/* Banner title */
+.bannerTitle {
+  font-family: var(--font-heading);
+  color: var(--color-gold);
+}
+
+/* Banner subtitle */
+.bannerSubtitle {
+  font-family: var(--font-subheading);
+  color: var(--color-gold);
+}
+
+/* Bottom triangle decoration */
+.bottomTriangle {
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-top: 20px solid var(--color-primary);
+}

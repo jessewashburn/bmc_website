@@ -1,0 +1,25 @@
+/**
+ * OurServices Component Styles
+ */
+
+/* Section headings */
+.sectionHeading {
+  font-family: var(--font-heading);
+  color: var(--color-neutral-dark);
+}
+
+/* Section subtitles */
+.sectionSubtitle {
+  font-family: var(--font-subheading);
+  color: var(--color-accent);
+}
+
+/* Check icons */
+.checkIcon {
+  stroke-width: 3;
+}
+
+/* Call-to-action button */
+.ctaButton {
+  background-color: var(--color-primary);
+}

@@ -1,0 +1,13 @@
+/**
+ * OurWork Component Styles
+ */
+
+/* Gallery section background */
+.galleryBackground {
+  background-color: var(--color-primary);
+}
+
+/* Overlay text */
+.overlayText {
+  font-family: var(--font-heading);
+}
