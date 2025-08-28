@@ -2,7 +2,7 @@
 
 This document outlines the new styles architecture after the big refactor that moved all inline styles to separate CSS modules.
 
-## 📁 Structure
+## Structure
 
 ```
 src/styles/
@@ -18,7 +18,7 @@ src/styles/
     └── SectionBanner.module.css
 ```
 
-## 🎨 Design System
+## Design System
 
 ### CSS Variables (variables.css)
 - **Brand Colors**: Primary burgundy, accent red, gold highlights
@@ -31,7 +31,7 @@ Each component has its own CSS module with:
 - Brand color applications
 - Component-specific styling
 
-## 🔧 Usage
+## Usage
 
 ### Importing Styles
 ```tsx
@@ -51,7 +51,7 @@ All components now use CSS custom properties:
 }
 ```
 
-## ✅ Benefits
+## Benefits
 
 1. **Maintainability**: All styles in dedicated files
 2. **Consistency**: Shared variables ensure brand consistency
@@ -59,7 +59,7 @@ All components now use CSS custom properties:
 4. **Reusability**: Common styles can be easily shared
 5. **Type Safety**: TypeScript integration with CSS modules
 
-## 🔄 Migration Summary
+## Migration Summary
 
 **Before**: Inline styles scattered throughout components
 ```tsx
@@ -71,7 +71,7 @@ All components now use CSS custom properties:
 <h1 className={styles.mainHeading}>
 ```
 
-## 📝 Component Mapping
+## Component Mapping
 
 | Component | CSS Module | Key Classes |
 |-----------|------------|-------------|
@@ -83,7 +83,7 @@ All components now use CSS custom properties:
 | OurWork | OurWork.module.css | galleryBackground, overlayText |
 | SectionBanner | SectionBanner.module.css | bannerTitle, bottomTriangle |
 
-## 🚀 Future Enhancements
+## Future Enhancements
 
 - Add theme switching support via CSS variables
 - Implement responsive breakpoint variables

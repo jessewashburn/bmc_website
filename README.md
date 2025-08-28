@@ -297,8 +297,8 @@ I just want to update content and deploy:
 
 ## License
 
-This project is proprietary and confidential. All rights reserved by Baltimore Metal Crafters.
+All rights reserved by Baltimore Metal Crafters.
 
 ---
 
-Built for Baltimore Metal Crafters
+Built by Jesse Washburn for Baltimore Metal Crafters
