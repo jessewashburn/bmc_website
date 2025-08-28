@@ -16,7 +16,7 @@ const Home = () => {
       <div className="absolute inset-0">
         <Image
           src="/images/BMCBackground.jpg"
-          alt="Baltimore Metal Crafters restored metalwork"
+          alt="Baltimore Metal Crafters workshop showcasing professional brass, silver, and copper restoration services since 1975"
           fill
           className="object-cover md:object-contain"
           priority

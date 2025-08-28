@@ -19,7 +19,7 @@
  * - Proper meta tags for all devices
  */
 
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 /**
@@ -28,19 +28,62 @@ import './globals.css'
  */
 
 export const metadata: Metadata = {
-  title: 'Baltimore Metal Crafters | Waverly, MD | 410-235-5706',
-  description: 'Metal Crafting Shop Located in Waverly, MD. Since 1975 providing quality restoration and repair services. Specializing in brass, silver, copper, and iron restoration.',
-  keywords: ['metal restoration', 'Baltimore', 'brass restoration', 'silver restoration', 'copper restoration', 'iron restoration', 'metal crafters', 'Waverly MD', 'polishing', 'lacquering', 'plating', 'lamp rewiring'],
+  metadataBase: new URL('https://baltimoremetalcrafters.com'),
+  title: 'Baltimore Metal Crafters | Metal Polishing, Restoration & Custom Fabrication | Waverly, MD | (410) 235-5706',
+  description: 'Expert metal polishing, restoration & custom fabrication services in Baltimore since 1975. Specializing in brass polishing, silver polishing, copper polishing, custom metalwork & antique restoration. Family-owned with 50+ years experience.',
+  keywords: [
+    // Primary polishing services (high-value keywords)
+    'metal polishing Baltimore', 'brass polishing Maryland', 'silver polishing Baltimore', 'copper polishing MD',
+    'professional metal polishing', 'antique polishing services', 'chandelier polishing Baltimore',
+    'lamp polishing Maryland', 'candelabra polishing Baltimore', 'silver flatware polishing',
+    
+    // Metal fabrication services
+    'metal fabrication Baltimore', 'custom metal fabrication Maryland', 'brass fabrication Baltimore',
+    'architectural metal fabrication', 'custom metalwork Baltimore', 'metal fabrication services MD',
+    'decorative metal fabrication', 'restoration fabrication Baltimore', 'custom brass fabrication',
+    'iron fabrication Maryland', 'copper fabrication Baltimore', 'metal repair fabrication',
+    
+    // Specific polishing techniques
+    'brass polishing and lacquering', 'silver polishing and restoration', 'copper polishing services',
+    'fireplace equipment polishing', 'architectural hardware polishing', 'church equipment polishing',
+    
+    // General restoration services
+    'metal restoration Baltimore', 'brass restoration Maryland', 'silver restoration Baltimore', 'copper restoration MD',
+    'iron restoration Waverly', 'lacquering services Maryland', 'metal plating Baltimore',
+    
+    // Local SEO
+    'Baltimore Metal Crafters', 'Waverly MD metal restoration', 'Baltimore County metal repair',
+    'local metal restoration', 'antique restoration Baltimore', 'lamp rewiring Maryland',
+    
+    // Long-tail polishing keywords
+    'professional brass polishing near me', 'silver polishing services Baltimore',
+    'antique chandelier polishing Maryland', 'candlestick polishing Baltimore',
+    'metal polishing and lacquering services', 'brass polishing experts Baltimore',
+    
+    // Fabrication long-tail keywords
+    'custom metal fabrication near me', 'architectural hardware fabrication Baltimore',
+    'restoration parts fabrication Maryland', 'custom brass hardware fabrication',
+    'metal fabrication and restoration Baltimore', 'antique reproduction fabrication',
+    
+    // Service combinations
+    'polishing lacquering plating Baltimore', 'metal polishing restoration Maryland',
+    'brass silver copper polishing', 'antique metal polishing Baltimore',
+    'fabrication restoration polishing Baltimore', 'custom metalwork and restoration',
+    
+    // Legacy & expertise keywords
+    'family owned metal restoration', 'metal restoration since 1975', 'experienced metal polishing',
+    'professional antique restoration Baltimore', '50 years metal restoration experience',
+    'custom metal fabrication since 1975', 'experienced metal fabrication Baltimore'
+  ],
   authors: [{ name: 'Baltimore Metal Crafters' }],
-  viewport: 'width=device-width, initial-scale=1',
   robots: 'index, follow',
   icons: {
     icon: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'Baltimore Metal Crafters - Metal Restoration Since 1975',
-    description: 'Metal Crafting Shop Located in Waverly, MD. Since 1975 providing quality restoration and repair services.',
+    title: 'Baltimore Metal Crafters - Metal Polishing, Restoration & Custom Fabrication Since 1975',
+    description: 'Expert metal polishing, restoration & custom fabrication services in Baltimore since 1975. Specializing in brass polishing, silver polishing, custom metalwork & antique restoration with 50+ years expertise.',
     url: 'https://baltimoremetalcrafters.com',
     siteName: 'Baltimore Metal Crafters',
     images: [
@@ -48,7 +91,7 @@ export const metadata: Metadata = {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Baltimore Metal Crafters - Professional Metal Restoration',
+        alt: 'Baltimore Metal Crafters - Professional Metal Restoration Services',
       },
     ],
     locale: 'en_US',
@@ -56,10 +99,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Baltimore Metal Crafters - Metal Restoration Since 1975',
-    description: 'Metal Crafting Shop Located in Waverly, MD. Since 1975 providing quality restoration and repair services.',
+    title: 'Baltimore Metal Crafters - Metal Polishing, Restoration & Custom Fabrication Since 1975',
+    description: 'Expert metal polishing, restoration & custom fabrication services in Baltimore since 1975. Specializing in brass polishing, silver polishing, custom metalwork & antique restoration.',
     images: ['/og-image.jpg'],
   },
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 }
 
 export default function RootLayout({
@@ -67,9 +115,81 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Baltimore Metal Crafters",
+    "description": "Professional metal restoration, polishing, and custom fabrication services specializing in brass, silver, copper, and iron restoration since 1975.",
+    "url": "https://baltimoremetalcrafters.com",
+    "telephone": "+1-410-235-5706",
+    "email": "baltimoremetalcrafters@verizon.net",
+    "foundingDate": "1975",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2818 Loch Raven Road",
+      "addressLocality": "Waverly",
+      "addressRegion": "MD",
+      "postalCode": "21218",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "39.3219",
+      "longitude": "-76.5934"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Baltimore",
+        "sameAs": "https://en.wikipedia.org/wiki/Baltimore"
+      },
+      {
+        "@type": "State",
+        "name": "Maryland",
+        "sameAs": "https://en.wikipedia.org/wiki/Maryland"
+      }
+    ],
+    "serviceType": [
+      "Metal Restoration",
+      "Metal Polishing",
+      "Custom Metal Fabrication",
+      "Brass Polishing", 
+      "Silver Polishing",
+      "Copper Polishing",
+      "Brass Restoration", 
+      "Silver Restoration",
+      "Copper Restoration",
+      "Iron Restoration",
+      "Metal Lacquering",
+      "Metal Plating",
+      "Custom Metalwork",
+      "Architectural Metal Fabrication",
+      "Restoration Fabrication",
+      "Custom Brass Fabrication",
+      "Decorative Metal Fabrication",
+      "Chandelier Polishing",
+      "Lamp Polishing",
+      "Antique Polishing",
+      "Candelabra Polishing",
+      "Silver Flatware Polishing",
+      "Fireplace Equipment Polishing",
+      "Lamp Rewiring",
+      "Dent Removal",
+      "Metal Repair Fabrication"
+    ],
+    "priceRange": "$$",
+    "paymentAccepted": ["Cash", "Check", "Credit Card"],
+    "openingHours": "Mo-Fr 09:00-17:00",
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61576202851390",
+      "https://www.instagram.com/baltimoremetalcrafters/"
+    ]
+  }
+
   return (
     <html lang="en">
       <head>
+        <link rel="canonical" href="https://baltimoremetalcrafters.com" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -78,6 +198,12 @@ export default function RootLayout({
         <link 
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" 
           rel="stylesheet" 
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData),
+          }}
         />
       </head>
       <body>
