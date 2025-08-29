@@ -179,7 +179,7 @@ export default function RootLayout({
     ],
     "priceRange": "$$",
     "paymentAccepted": ["Cash", "Check", "Credit Card"],
-    "openingHours": "Mo-Fr 09:00-17:00",
+    "openingHours": ["Mo-Fr 09:00-16:00", "Sa 10:00-14:00"],
     "sameAs": [
       "https://www.facebook.com/profile.php?id=61576202851390",
       "https://www.instagram.com/baltimoremetalcrafters/"

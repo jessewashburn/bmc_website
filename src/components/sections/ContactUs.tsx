@@ -8,7 +8,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { FiPhone, FiMail, FiMapPin, FiEdit } from 'react-icons/fi'
+import { FiPhone, FiMail, FiMapPin, FiEdit, FiClock } from 'react-icons/fi'
 import styles from '@/styles/components/ContactUs.module.css'
 
 const ContactUs = () => {
@@ -17,7 +17,7 @@ const ContactUs = () => {
         <div className="container-custom">
           <div className="max-w-6xl mx-auto">
             {/* Contact Info Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
               {/* Our Workshop */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -41,11 +41,34 @@ const ContactUs = () => {
                 </div>
               </motion.div>
 
-              {/* Pickup Location */}
+              {/* Business Hours */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.2 }}
+                viewport={{ once: true }}
+                className="text-center"
+              >
+                <div className="w-16 h-16 bg-primary-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <FiClock size={24} className="text-white" />
+                </div>
+                <h3 
+                  className={`text-lg font-medium mb-2 ${styles.contactHeading}`}
+                >
+                  BUSINESS HOURS
+                </h3>
+                <div className="text-neutral-700 text-sm">
+                  <div>Mon-Fri: 9AM - 4PM</div>
+                  <div>Saturday: 10AM - 2PM</div>
+                  <div>Sunday: Closed</div>
+                </div>
+              </motion.div>
+
+              {/* Pickup Location */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
                 viewport={{ once: true }}
                 className="text-center"
               >
@@ -67,7 +90,7 @@ const ContactUs = () => {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
                 viewport={{ once: true }}
                 className="text-center"
               >
@@ -93,7 +116,7 @@ const ContactUs = () => {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
                 viewport={{ once: true }}
                 className="text-center"
               >
@@ -120,7 +143,7 @@ const ContactUs = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
               viewport={{ once: true }}
               className="w-full h-96 bg-neutral-200 rounded-lg overflow-hidden shadow-lg"
             >
