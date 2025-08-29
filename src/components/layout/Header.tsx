@@ -7,7 +7,7 @@
 
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiMenu, FiX, FiPhone, FiFacebook, FiInstagram } from 'react-icons/fi'
@@ -20,13 +20,14 @@ const Header = () => {
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen)
 
   // Navigation menu items for both desktop and mobile
-  const navigationItems = [
+  // Using useMemo to prevent recreating the array on every render
+  const navigationItems = useMemo(() => [
     { href: '#home', label: 'Home', id: 'home' },
     { href: '#about-us', label: 'About Us', id: 'about-us' },
     { href: '#our-work', label: 'Our Work', id: 'our-work' },
     { href: '#our-services', label: 'Our Services', id: 'our-services' },
     { href: '#contact-us', label: 'Contact Us', id: 'contact-us' },
-  ]
+  ], [])
 
   /**
    * Custom smooth scroll implementation

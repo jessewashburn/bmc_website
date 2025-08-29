@@ -20,7 +20,24 @@
  */
 
 import type { Metadata, Viewport } from 'next'
+import { Playfair_Display, EB_Garamond } from 'next/font/google'
 import './globals.css'
+
+const playfairDisplay = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-playfair',
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+})
+
+const ebGaramond = EB_Garamond({
+  subsets: ['latin'],
+  variable: '--font-eb-garamond',
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+})
 
 /**
  * SEO Metadata Configuration
@@ -187,18 +204,12 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${playfairDisplay.variable} ${ebGaramond.variable}`}>
       <head>
         <link rel="canonical" href="https://baltimoremetalcrafters.com" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link 
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" 
-          rel="stylesheet" 
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -206,7 +217,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body>
+      <body className="font-eb-garamond">
         {children}
       </body>
     </html>
